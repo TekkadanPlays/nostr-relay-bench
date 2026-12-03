@@ -1,5 +1,7 @@
 data/
 .cache/
+target/
+ui/target/
 results/quick/
 __pycache__/
 site/data/

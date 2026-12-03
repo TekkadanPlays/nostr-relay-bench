@@ -9,14 +9,25 @@ load_threads = 4
 label = ""
 
 [full]
-events = 1000000          # dataset size; ~30% public events, ~70% gift wraps (relay-bench's mix)
+events = 1000000          # dataset size across 3 progressive checkpoints
+stage1_events = 50000
+stage2_public_events = 200000
+wraps_events = 50000
+stage3_delta_events = 750000
 seed = 1
+recipients = 10000
+planes = 2000
+authors = 5000
 queries = 4000
 dup_count = 100000
+forged_count = 128
+crash_events = 32
 neg_sessions = 400
 fanout_seconds = 20
 idle_conns = 10000
 roundtrip_events = 20000
+workload_max_secs = 30
+stage3_load_timeout = 600
 build_timeout = 3600
 start_timeout = 180
 load_timeout = 2400
@@ -24,13 +35,24 @@ query_timeout = 1200
 tester_timeout = 900
 
 [quick]
-events = 50000
+events = 200000
+stage1_events = 10000
+stage2_public_events = 40000
+wraps_events = 10000
+stage3_delta_events = 150000
+recipients = 2000
+planes = 400
+authors = 2500
 queries = 400
 dup_count = 5000
+forged_count = 64
+crash_events = 32
 neg_sessions = 40
 fanout_seconds = 5
 idle_conns = 1000
 roundtrip_events = 2000
+workload_max_secs = 8
+stage3_load_timeout = 90
 
 [bot]
 # bench/post.py: after a published run, a note with the headlines. Off until the first notes
